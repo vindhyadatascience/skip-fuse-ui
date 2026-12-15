@@ -179,6 +179,7 @@ public struct DragGesture {
         public var startLocation: CGPoint
         public var velocity: CGSize
         public var predictedEndLocation: CGPoint
+        public var isCancelled: Bool
 
         public var translation: CGSize {
             return CGSize(width: location.x - startLocation.x, height: location.y - startLocation.y)
@@ -189,6 +190,7 @@ public struct DragGesture {
         }
 
         init(_ value: SkipUI.DragGestureValue) {
+            self.isCancelled = value.isCancelled
             self.time = Date(timeIntervalSinceReferenceDate: value.time)
             self.location = CGPoint(x: value.locationX, y: value.locationY)
             self.startLocation = CGPoint(x: value.startLocationX, y: value.startLocationY)
